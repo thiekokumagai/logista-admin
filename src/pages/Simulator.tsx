@@ -100,8 +100,8 @@ export default function Simulator() {
             Quer parcelar uma compra nova para a loja? Descubra se o seu caixa futuro aguenta pagar as parcelas.
           </p>
           <form onSubmit={handleSimulate} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-            <div>
-              <label>Valor Total da Compra (R$)</label>
+            <div className="form-group" style={{ marginBottom: '1rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500, color: '#4b5563' }}>Valor Total da Compra (R$)</label>
               <input
                 type="number"
                 step="0.01"
@@ -109,10 +109,11 @@ export default function Simulator() {
                 value={purchaseAmount}
                 onChange={(e) => setPurchaseAmount(e.target.value)}
                 placeholder="Ex: 5000.00"
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '6px', border: '1px solid #d1d5db', fontSize: '1rem' }}
               />
             </div>
-            <div>
-              <label>Número de Parcelas (Meses)</label>
+            <div className="form-group" style={{ marginBottom: '1.5rem' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: 500, color: '#4b5563' }}>Número de Parcelas (Meses)</label>
               <input
                 type="number"
                 required
@@ -121,6 +122,7 @@ export default function Simulator() {
                 value={installments}
                 onChange={(e) => setInstallments(e.target.value)}
                 placeholder="Ex: 10"
+                style={{ width: '100%', padding: '0.75rem', borderRadius: '6px', border: '1px solid #d1d5db', fontSize: '1rem' }}
               />
             </div>
             <button type="submit" className="btn" disabled={loading}>
